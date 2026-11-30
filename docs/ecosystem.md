@@ -47,7 +47,7 @@ Homepage can point at GitHub Pages (`docs/`).
 |------|--------|
 | TypeScript SDK | **Landed (MVP):** [`sdk/ts`](../sdk/ts) — `@cell-sdk/node`, `Sandbox.create` / `commands.run` / `files.*` over HTTP |
 | Cold/warm numbers for posts | **Landed:** [`scripts/bench-create.sh`](../scripts/bench-create.sh) after `make celld up` |
-| Cursor plugin package | **Landed (local):** [`integrations/cursor-plugin`](../integrations/cursor-plugin) — MCP via `uvx cell-mcp` + skill; **marketplace not submitted yet** |
+| Cursor plugin package | **Landed (local + multi-plugin manifest):** [`integrations/cursor-plugin`](../integrations/cursor-plugin) + root [`.cursor-plugin/marketplace.json`](../.cursor-plugin/marketplace.json); **public marketplace not submitted yet** |
 | Agent framework adapters | **Landed (thin):** [`examples/framework-adapter`](../examples/framework-adapter) — HTTP helpers + OpenAI-style tool schemas |
 
 ### TypeScript quick start

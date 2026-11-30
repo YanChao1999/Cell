@@ -30,9 +30,17 @@ Project `.cursor/mcp.json` remains supported for non-plugin workflows (`make cel
 
 ## Marketplace
 
-Do **not** claim marketplace listing until this folder is submitted and approved
-via Cursor’s plugin publishing flow ([plugin template](https://github.com/cursor/plugin-template)).
+This repo uses a **multi-plugin layout**: root
+[`.cursor-plugin/marketplace.json`](../../.cursor-plugin/marketplace.json) points at
+`./integrations/cursor-plugin`.
+
+Do **not** claim public marketplace listing until submitted and approved at
+[cursor.com/marketplace/publish](https://cursor.com/marketplace/publish)
+([plugin template](https://github.com/cursor/plugin-template)).
 Checklist: valid `.cursor-plugin/plugin.json`, unique `name`, logo path, working MCP.
+
+For **team** distribution: Dashboard → Plugins & MCPs → Import from Repo → this
+GitHub URL (marketplace.json is discovered at the repo root).
 
 ## Layout
 
