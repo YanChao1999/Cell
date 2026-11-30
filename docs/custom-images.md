@@ -66,6 +66,110 @@ egress:
     - proxy.example.com
 ```
 
+## Enterprise: existing org images
+
+Cell does **not** attach to already-running containers. Register the **image** as an
+environment; each create starts a fresh, limited sandbox.
+
+```text
+Harbor / ECR / GHCR / Artifactory
+        ↓  worker can docker pull (node login / IAM / daemon config)
+environments/org-backend.yaml   # image: registry/app@sha256:…
+        ↓
+cell_create(environment="org-backend")
+```
+
+| Practice | Why |
+|----------|-----|
+| One toolchain → one environment | Avoid mega-images; agents pick the right env |
+| Pin `@sha256:…` | Same artifact as CI; no floating `latest` |
+| Pre-pull on workers | Cuts cold `runtime_ms` |
+| Set `default_limits` | Fail closed; override per create when needed |
+| `network: none` or `allowlist` | Prefer artifact registries only for builds |
+| `cache_mounts` for Maven/npm/ccache | Durable reuse across Cells |
+
+**Private registry:** configure credentials on the **worker host** (`docker login`,
+registry mirrors, cloud node role). Cell does not manage registry auth today;
+pulls use the local Docker daemon.
+
+**Long-lived services** (DB, sidecar, licensed daemons) stay outside Cell. The
+sandbox talks to them over the network (respect egress allowlists). Do not try
+to `docker attach` a Cell into an existing process.
+
+## Docker ENTRYPOINT / CMD vs Cell
+
+Docker create uses a long-lived placeholder roughly equivalent to:
+
+```text
+docker run … <image> sleep infinity
+```
+
+Agent work then runs via `docker exec` (`setup` steps, then `cell_exec`). Cell also
+forces non-root `--user`, a read-only rootfs (plus tmpfs), `HOME=/workspace`, and
+`-w /workspace`.
+
+| Image metadata | Behavior under Cell |
+|----------------|---------------------|
+| `CMD` only | Replaced by `sleep infinity` |
+| `ENTRYPOINT` + `CMD` | ENTRYPOINT still runs with args `sleep infinity` (e.g. `/docker-entrypoint.sh sleep infinity`) |
+| Entry that needs root, writes under `/etc`, or starts supervisord | Often breaks against hardening |
+
+Treat the image as a **toolchain box**, not a **service process**.
+
+### Recommended patterns
+
+**1. Thin Cell variant (preferred)** — keep the org toolchain image; add a sandbox
+tag that clears or simplifies entry:
+
+```dockerfile
+FROM harbor.example.com/ci/backend:stable
+ENTRYPOINT []
+CMD ["sleep", "infinity"]
+```
+
+**2. Move light config into environment `setup` / `env`** — checks and exports,
+not heavy installs:
+
+```yaml
+name: org-backend
+image: harbor.example.com/ci/backend-cell@sha256:…
+env:
+  JAVA_HOME: /opt/jdk
+  COMPANY_PROFILE: agent
+setup:
+  - test -x /opt/jdk/bin/java
+default_limits:
+  cpu: "4"
+  memory: 8Gi
+  disk: 20Gi
+network: allowlist
+egress:
+  allow:
+    - nexus.example.com
+```
+
+Heavy SDK unpack / path layout belongs in the **image build**, not in every
+create’s ENTRYPOINT or `setup`.
+
+**3. Sandbox-aware ENTRYPOINT** — if the org script must stay:
+
+```bash
+# /docker-entrypoint.sh
+if [ "$1" = "sleep" ] || [ "${CELL_SANDBOX:-}" = "1" ]; then
+  # only init that works on read-only root + non-root, then:
+  exec "$@"
+fi
+# original CI / service startup…
+```
+
+```yaml
+env:
+  CELL_SANDBOX: "1"
+```
+
+**4. Avoid service images as Cell environments** — Postgres/Redis-style entries
+that daemonize are a poor fit; run those elsewhere and point the sandbox at them.
+
 ## Local / dirty tree (no GitHub clone)
 
 1. `POST /v1/cells` with `"async": true` and **empty** `repo` (or omit it)
