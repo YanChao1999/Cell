@@ -1,0 +1,40 @@
+{
+  "name": "cell",
+  "displayName": "Cell",
+  "version": "0.1.0",
+  "description": "Self-hosted Cell sandboxes in Cursor via MCP — create, exec, sync dirty trees, snapshot, kill.",
+  "author": {
+    "name": "Cell Contributors"
+  },
+  "homepage": "https://github.com/YanChao1999/Cell",
+  "repository": "https://github.com/YanChao1999/Cell",
+  "license": "MIT",
+  "logo": "assets/logo.svg",
+  "keywords": [
+    "cell",
+    "sandbox",
+    "mcp",
+    "ai-agents",
+    "docker",
+    "firecracker",
+    "self-hosted"
+  ],
+  "mcpServers": "./mcp.json",
+  "variables": {
+    "type": "object",
+    "properties": {
+      "CELL_ENDPOINT": {
+        "type": "string",
+        "title": "Cell Agent API endpoint",
+        "description": "HTTP base URL for celld (e.g. http://127.0.0.1:18080). Unix sockets are configured outside this plugin.",
+        "default": "http://127.0.0.1:18080"
+      },
+      "CELL_WORKER_TOKEN": {
+        "type": "string",
+        "title": "Cell Bearer token",
+        "description": "CELL_WORKER_TOKEN or CELL_AGENT_TOKEN for TCP Agent API auth."
+      }
+    },
+    "required": ["CELL_ENDPOINT", "CELL_WORKER_TOKEN"]
+  }
+}

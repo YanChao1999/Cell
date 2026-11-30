@@ -12,9 +12,10 @@ A **Cell** is a disposable execution workspace: checkout code, install deps, bui
 | MicroVM | `make celld microvm` then `CELL_RUNTIME=microvm ./bin/celld serve …` |
 | Python SDK | `pip install -e sdk/python` → `Sandbox.create` / `commands.run` / `files.*` / `snapshot` |
 | TypeScript SDK | `cd sdk/ts && npm install && npm run build` → `@cell-sdk/node` |
-| MCP (Cursor) | `make celld mcp-install` (or `pip install -e integrations/mcp`) |
+| MCP (Cursor) | `make celld mcp-install` or plugin dir `integrations/cursor-plugin` |
 | DeepSeek Harness | `dsh plugin add ./integrations/dsh-cell` |
 | Create bench | `./scripts/bench-create.sh` (cold/warm ms for posts) |
+| Framework tools | `examples/framework-adapter/cell_tools.py` |
 
 ## Why Cell (vs cloud sandboxes)
 

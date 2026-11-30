@@ -47,8 +47,8 @@ Homepage can point at GitHub Pages (`docs/`).
 |------|--------|
 | TypeScript SDK | **Landed (MVP):** [`sdk/ts`](../sdk/ts) — `@cell-sdk/node`, `Sandbox.create` / `commands.run` / `files.*` over HTTP |
 | Cold/warm numbers for posts | **Landed:** [`scripts/bench-create.sh`](../scripts/bench-create.sh) after `make celld up` |
-| Cursor marketplace / plugin listing | Package MCP as a Cursor plugin per current Cursor plugin docs; submit listing — **not claimed until approved** |
-| Agent framework adapters | Thin wrappers (LangGraph tool, OpenAI Agents handoff) still TODO |
+| Cursor plugin package | **Landed (local):** [`integrations/cursor-plugin`](../integrations/cursor-plugin) — MCP via `uvx cell-mcp` + skill; **marketplace not submitted yet** |
+| Agent framework adapters | **Landed (thin):** [`examples/framework-adapter`](../examples/framework-adapter) — HTTP helpers + OpenAI-style tool schemas |
 
 ### TypeScript quick start
 
