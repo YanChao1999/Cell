@@ -4,15 +4,17 @@
 
 A **Cell** is a disposable execution workspace: checkout code, install deps, build/test, snapshot, destroy — while reusable caches survive. You run the control plane; data stays on your hosts.
 
-**Start here:** [docs/quickstart.md](docs/quickstart.md) · Support: [docs/ops/SUPPORT.md](docs/ops/SUPPORT.md) · Custom images / limits: [docs/custom-images.md](docs/custom-images.md)
+**Start here:** [docs/quickstart.md](docs/quickstart.md) (~30s: `make celld up`) · Support: [docs/ops/SUPPORT.md](docs/ops/SUPPORT.md) · Custom images: [docs/custom-images.md](docs/custom-images.md) · Ecosystem: [docs/ecosystem.md](docs/ecosystem.md)
 
 | Path | Command |
 |------|---------|
 | Docker (default) | `go build -o bin/celld ./cmd/celld && ./bin/celld serve --mode=all --environments ./environments` |
 | MicroVM | `make celld microvm` then `CELL_RUNTIME=microvm ./bin/celld serve …` |
 | Python SDK | `pip install -e sdk/python` → `Sandbox.create` / `commands.run` / `files.*` / `snapshot` |
-| MCP (Cursor) | `pip install -e integrations/mcp` → `cell-mcp` |
+| TypeScript SDK | `cd sdk/ts && npm install && npm run build` → `@cell-sdk/node` |
+| MCP (Cursor) | `make celld mcp-install` (or `pip install -e integrations/mcp`) |
 | DeepSeek Harness | `dsh plugin add ./integrations/dsh-cell` |
+| Create bench | `./scripts/bench-create.sh` (cold/warm ms for posts) |
 
 ## Why Cell (vs cloud sandboxes)
 
