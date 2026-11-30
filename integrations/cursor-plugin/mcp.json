@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "cell": {
+      "command": "uvx",
+      "args": ["--from", "cell-mcp", "cell-mcp"],
+      "env": {
+        "CELL_ENDPOINT": "${CELL_ENDPOINT}",
+        "CELL_WORKER_TOKEN": "${CELL_WORKER_TOKEN}"
+      }
+    }
+  }
+}

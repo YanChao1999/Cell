@@ -1,0 +1,20 @@
+{
+  "name": "cell",
+  "owner": {
+    "name": "Cell Contributors",
+    "email": "yanchao1999@users.noreply.github.com"
+  },
+  "metadata": {
+    "description": "Cell marketplace — self-hosted sandboxes for AI coding agents (MCP + skills).",
+    "version": "0.1.0",
+    "homepage": "https://github.com/YanChao1999/Cell",
+    "repository": "https://github.com/YanChao1999/Cell"
+  },
+  "plugins": [
+    {
+      "name": "cell",
+      "source": "./integrations/cursor-plugin",
+      "description": "Cell MCP tools and sandbox skill — create, exec, sync, snapshot, kill via celld."
+    }
+  ]
+}
